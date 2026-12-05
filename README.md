@@ -5,7 +5,6 @@ Mostly into AI/ML and figuring out how to turn models into actual usable tools, 
 I learn at the speed of my curiosity if an opportunity asks for it, I'll master it.
 
 Hobbies: • Metaphysics • Badminton • Overthinking 
-| Lore: Past-life Minecraft modder & server dev.
 
 ---
 
