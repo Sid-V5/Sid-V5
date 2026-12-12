@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="Sid’s little corner of the internet. A curiosity index about AI, strange questions, and life beyond the screen.">
+  <title>Sid — Stay curious</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAB8ElEQVR42u3cvU3FMBAHcOf0RnhsgCgpGIKSSSgYgPINQMEklAyRIiXKBrwdoIoUPcWJ4/jv+/C5T3E/3Tm2ZV8IPnz4AI7uyMcP57s/LYH+XH+7KkCaUEpgdS3B5EBRqzipcVGrOKnxUcs4KXFS6zhb8ZLjrMdNwce+SbrV7InF7xlUYh3kQF5e0TLzDGq1xL5fXxxoC6cEElnPnKNIZL2snj+/HAiFYwYIhWMCCImjHgiNoxqoBk41oH4cVOJUAdKMAweacJ7uH1XiqJqDOHCgQCVLiwtHRQZx4ogH4saBAZUoLwk4YjNICo7IhaIknBBCOEk/IuXEEQMkLWtY5qBYmUnGYZ+kpePAgGJ7r3kWacBhyaB+HNTgsABdP97V4ECBlspMG07VDFrCOb9dRB7Khdg9acTtjn4cknByDtVKH8iFhTvUJymZM8+CtYBvswWBU20lvfS3Simr1JJB40DnoFyco2stFUCxdU6poGrhQEpsaxE4BZfz56kJAwHas0KeB7uGxYECATqyfeBGgM9BmvZWLEC3GFZwiv7FJhRLOFW2GkH5c02/SL6nxHKfTlt+7OsZ5K99CgO1Xma38XsG5ZRYq1m0FDeVbgZirU0FITqmWOrhQai2MlYanBCy946F7i/eP8g7UPn6zgfn+AcmAPp+E2w71QAAAABJRU5ErkJggg==">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e7;
+      --ink: #211912;
+      --muted: #63564c;
+      --rust: #a43420;
+      --line: #d8cec0;
+      --night: #261415;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+    ::selection { background: #e8b6a2; color: #211912; }
+    .wrap { width: min(100% - clamp(2.25rem, 10vw, 10rem), 78rem); margin-inline: auto; }
+    .skip { position: fixed; z-index: 2; top: .75rem; left: .75rem; padding: .65rem 1rem; background: var(--paper); transform: translateY(-200%); }
+    .skip:focus { transform: translateY(0); }
+    .masthead, .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .masthead { min-height: 5.2rem; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: .55rem; align-items: center; font-weight: 700; font-size: 1.15rem; letter-spacing: -.045em; }
+    .brand-mark { color: var(--rust); font: 1.22rem/1 Georgia, serif; }
+    .masthead nav { display: flex; align-items: center; gap: clamp(1rem, 3.7vw, 3.1rem); font-size: .86rem; font-weight: 600; }
+    .masthead nav a, .foot a { display: inline-flex; min-height: 44px; align-items: center; gap: .35em; }
+    .masthead nav a:hover, .foot a:hover { color: var(--rust); }
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5.4vw, 5.4rem); align-items: center; padding-block: clamp(2.75rem, 5vw, 4.75rem); }
+    .eyebrow { margin: 0; color: var(--rust); font-size: .74rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .hero h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
+    .hero h1 { margin-block: 1.2rem 1.55rem; font-size: clamp(5.25rem, 10.6vw, 10rem); line-height: .79; letter-spacing: -.055em; }
+    .hero h1 em { display: block; margin-top: .11em; color: var(--rust); }
+    .intro { max-width: 28rem; margin: 0 0 1.9rem; color: var(--muted); font-size: clamp(1rem, 1.32vw, 1.16rem); }
+    .action { display: inline-flex; min-height: 49px; padding: .65rem 1rem; align-items: center; gap: 1.2rem; border: 1px solid transparent; background: var(--ink); color: var(--paper); font-weight: 600; font-size: .87rem; transition: background-color .18s ease, color .18s ease; }
+    .action:hover { background: var(--rust); }
+    .action span { font-family: var(--sans); font-size: 1.1em; }
+    .art { margin: 0; position: relative; overflow: hidden; isolation: isolate; background: var(--night); }
+    .art img { display: block; width: 100%; height: auto; aspect-ratio: 1.08; object-fit: cover; object-position: center 45%; }
+    .art figcaption { position: absolute; bottom: 0; inset-inline: 0; display: flex; align-items: center; gap: .5rem; padding: 2.7rem 1.25rem 1rem; color: #fff1df; background: linear-gradient(transparent, #1b1114d9); font-size: .67rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .index { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 6.3rem); padding-block: clamp(3.5rem, 7vw, 7rem); border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(3.7rem, 6.35vw, 6.4rem); line-height: .88; letter-spacing: -.04em; }
+    .index h2 { margin-block: .9rem 1.1rem; }
+    .section-copy { max-width: 27ch; margin: 0; color: var(--muted); }
+    .topics { border-top: 1px solid var(--line); }
+    .topics details { border-bottom: 1px solid var(--line); }
+    .topics summary { display: grid; grid-template-columns: 2rem 1fr 1.5rem; align-items: center; gap: .6rem; padding: .84rem .18rem; list-style: none; cursor: pointer; font-family: var(--serif); font-size: clamp(1.75rem, 2.65vw, 2.45rem); line-height: 1; }
+    .topics summary::-webkit-details-marker { display: none; }
+    .topics summary:hover, .topics details[open] summary { color: var(--rust); }
+    .topic-number { font: 600 .7rem/1 var(--sans); letter-spacing: .09em; color: var(--muted); }
+    .toggle { color: var(--rust); text-align: right; font: 400 1.2rem/1 var(--sans); }
+    .toggle::before { content: "+"; }
+    details[open] .toggle::before { content: "−"; }
+    .topics details p { max-width: 48ch; margin: .05rem 1.5rem 1.15rem 2.78rem; color: var(--muted); }
+    .question { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(1.75rem, 5vw, 4.5rem); padding: clamp(1.8rem, 5.5vw, 5.2rem); background: var(--night); color: #fff2e7; }
+    .question::before, .question::after { content: ""; position: absolute; z-index: -1; width: 35rem; max-width: 85vw; aspect-ratio: 1; border: 1px solid #ee987d39; border-radius: 50%; right: -15%; bottom: -135%; pointer-events: none; }
+    .question::after { transform: translate(-3rem, -3rem); }
+    .question .eyebrow { color: #ffad91; }
+    .question h2 { margin-top: .65rem; font-size: clamp(3rem, 5vw, 5rem); }
+    .question-body { align-self: center; }
+    .prompt { max-width: 25ch; min-height: 2.4em; margin: 0 0 1rem; font: 400 italic clamp(1.8rem, 3.6vw, 3.6rem)/1.04 var(--serif); }
+    .question .action { cursor: pointer; background: transparent; border-color: #f6b39c75; color: #fff2e7; }
+    .question .action:hover { background: #fff2e7; color: var(--night); }
+    .question :focus-visible { outline-color: #ffc1aa; }
+    .foot { margin-top: clamp(2.5rem, 6vw, 5rem); min-height: 5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .masthead { min-height: 4.15rem; }
+      .hero, .index, .question { grid-template-columns: 1fr; }
+      .hero { gap: 2rem; }
+      .hero h1 { font-size: clamp(5rem, 16vw, 8rem); }
+      .art img { aspect-ratio: 1.22; }
+      .index { gap: 1.65rem; }
+      .question::before, .question::after { bottom: -53%; }
+    }
+    @media (max-width: 370px) {
+      .masthead nav { gap: .75rem; font-size: .78rem; }
+      .topics details p { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#top" aria-label="Sid, home"><span class="brand-mark" aria-hidden="true">✳</span> sid.</a>
+    <nav aria-label="Main navigation">
+      <a href="#curiosity">Curiosity index</a>
+      <a href="https://github.com/Sid-V5">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hello">
+      <div>
+        <p class="eyebrow">Hi, I’m Sid</p>
+        <h1 id="hello">Stay <em>curious.</em></h1>
+        <p class="intro">I’m into AI that does useful things, questions with no tidy answers, and a good game of badminton. This is where those worlds meet.</p>
+        <a class="action" href="#curiosity">Explore the index <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="art">
+        <img src="./orbital-study.webp" width="867" height="1300" alt="A dark planet edged in orange, with a ring of light cutting across its silhouette." fetchpriority="high">
+        <figcaption><span aria-hidden="true">✧</span> Orbital study</figcaption>
+      </figure>
+    </section>
+    <section class="index" id="curiosity" aria-labelledby="index-title">
+      <div>
+        <p class="eyebrow">A few things I come back to</p>
+        <h2 id="index-title">The curiosity<br> index.</h2>
+        <p class="section-copy">Pick whatever catches your eye.</p>
+      </div>
+      <div class="topics">
+        <details name="curiosity" open>
+          <summary><span class="topic-number" aria-hidden="true">01</span><span>Useful AI</span><span class="toggle" aria-hidden="true"></span></summary>
+          <p>I like figuring out what happens after a model gives an answer. How should it use a tool, recover from a mistake, or know when to ask someone for help?</p>
+        </details>
+        <details name="curiosity">
+          <summary><span class="topic-number" aria-hidden="true">02</span><span>Modded worlds</span><span class="toggle" aria-hidden="true"></span></summary>
+          <p>I used to mod Minecraft and build servers. There’s a particular joy in changing one rule of a world and watching what players do with it.</p>
+        </details>
+        <details name="curiosity">
+          <summary><span class="topic-number" aria-hidden="true">03</span><span>Metaphysics</span><span class="toggle" aria-hidden="true"></span></summary>
+          <p>What makes you the same person you were five years ago? I like questions that sound simple until you try to answer them.</p>
+        </details>
+        <details name="curiosity">
+          <summary><span class="topic-number" aria-hidden="true">04</span><span>Badminton</span><span class="toggle" aria-hidden="true"></span></summary>
+          <p>A good rally is a lesson in paying attention. Get too busy planning your next shot and you’ll miss the one coming at you.</p>
+        </details>
+      </div>
+    </section>
+    <section class="question" aria-labelledby="question-title">
+      <div>
+        <p class="eyebrow">A thought experiment</p>
+        <h2 id="question-title">Before you go.</h2>
+      </div>
+      <div class="question-body">
+        <p class="prompt" id="prompt" aria-live="polite" aria-atomic="true">What would you learn if nobody could see how bad you were at the beginning?</p>
+        <button class="action" id="next-question" type="button" aria-controls="prompt" hidden>Another question <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="foot wrap">
+    <span>Sid · Find me on <a href="https://github.com/Sid-V5">GitHub <span aria-hidden="true">↗</span></a></span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+  <script>
+    const prompt = document.querySelector("#prompt");
+    const nextQuestion = document.querySelector("#next-question");
+    const questions = [
+      prompt.textContent,
+      "If an AI can finish the task, what part would you still want to do yourself?",
+      "Which belief would you change if you found out where you got it?",
+      "If you could change one rule of an ordinary day, what would you try first?",
+      "What’s something you’d enjoy more if you stopped keeping score?"
+    ];
+    let questionIndex = 0;
+    nextQuestion.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % questions.length;
+      prompt.textContent = questions[questionIndex];
+    });
+    nextQuestion.hidden = false;
+  </script>
+</body>
+</html>
